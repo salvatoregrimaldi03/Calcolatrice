@@ -1,8 +1,32 @@
+import os
+import sys
 import tkinter as tk
 from tkinter import messagebox
 import ast
 import operator
 import re
+
+
+# ============================================================
+# RISORSE PYINSTALLER
+# ============================================================
+
+def resource_path(relative_path):
+    """
+    Restituisce il percorso assoluto della risorsa,
+    compatibile sia in sviluppo che con PyInstaller (--onefile).
+    """
+
+    base_path = getattr(
+        sys,
+        "_MEIPASS",
+        os.path.dirname(os.path.abspath(__file__))
+    )
+
+    return os.path.join(
+        base_path,
+        relative_path
+    )
 
 
 # ============================================================
@@ -196,6 +220,11 @@ class CalculatorApp:
         # ----------------------------------------------------
 
         self.root.title("Calcolatrice")
+
+        icon_file = resource_path("icona.ico")
+
+        if os.path.exists(icon_file):
+            self.root.iconbitmap(icon_file)
 
         self.root.geometry("460x700")
         self.root.minsize(400, 600)
